@@ -1,0 +1,116 @@
+<template>
+    <div class="outer">
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <!-- Tabs -->
+            <div class="tab-bar">
+                <button class="tab-btn tab-btn--active">Legacy Subscriptions</button>
+                <button class="tab-btn">Details</button>
+                <button class="tab-btn">Related</button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-row">
+                <lightning-combobox
+                    class="asset-filter"
+                    placeholder="Select Asset Class"
+                    value={selectedAssetClass}
+                    options={assetClassOptions}
+                    onchange={handleAssetClassChange}>
+                </lightning-combobox>
+                <lightning-input
+                    class="contact-search"
+                    type="search"
+                    placeholder="Search Contact By Name/Location/Status"
+                    value={contactSearch}
+                    oninput={handleSearchChange}>
+                </lightning-input>
+            </div>
+
+            <!-- Table -->
+            <table class="sub-table">
+                <thead>
+                    <tr>
+                        <th>Contact</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                        <th class="col-center">PE</th>
+                        <th class="col-center">VC</th>
+                        <th class="col-center">RE</th>
+                        <th class="col-center">HF</th>
+                        <th class="col-center">INF</th>
+                        <th class="col-center">NR</th>
+                        <th class="col-center">PD</th>
+                        <th class="col-center">SEC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={pagedContacts} for:item="c">
+                        <tr key={c.id}>
+                            <td class="contact-name">{c.name}</td>
+                            <td><span class="status-badge">{c.status}</span></td>
+                            <td class="location-link">{c.location}</td>
+                            <td class="col-center"><span class={c.peClass}></span></td>
+                            <td class="col-center"><span class={c.vcClass}></span></td>
+                            <td class="col-center"><span class={c.reClass}></span></td>
+                            <td class="col-center"><span class={c.hfClass}></span></td>
+                            <td class="col-center"><span class={c.infClass}></span></td>
+                            <td class="col-center"><span class={c.nrClass}></span></td>
+                            <td class="col-center"><span class={c.pdClass}></span></td>
+                            <td class="col-center"><span class={c.secClass}></span></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pag-btn" onclick={handlePrevious} disabled={isPreviousDisabled}>&#8249; Previous</button>
+                <button class="pag-btn" onclick={handleNext} disabled={isNextDisabled}>Next &#8250;</button>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+            <div class="preqin-logo">PREQIN</div>
+
+            <!-- Preqin top tabs -->
+            <div class="preqin-tabs">
+                <button class={investorTabClass} data-tab="investor" onclick={handlePreqinTab}>Investor</button>
+                <button class={fundMgrTabClass}  data-tab="fundmgr"  onclick={handlePreqinTab}>Fund Manager</button>
+                <button class="preqin-tab preqin-tab--unlink">Unlink Firm</button>
+            </div>
+
+            <!-- Sub-tabs -->
+            <div class="preqin-subtabs">
+                <span class="preqin-subtab preqin-subtab--active">Investor Details</span>
+                <span class="preqin-subtab">Contacts</span>
+                <span class="preqin-subtab">Search</span>
+            </div>
+
+            <p class="preqin-firm-name">{firmName}</p>
+
+            <!-- Accordion sections -->
+            <div class="accordion">
+                <template for:each={sections} for:item="sec">
+                    <div key={sec.key} class="acc-item">
+                        <button class="acc-header" data-key={sec.key} onclick={handleSectionToggle}>
+                            <lightning-icon icon-name={sec.iconName} size="x-small" class="acc-icon"></lightning-icon>
+                            <span>{sec.label}</span>
+                        </button>
+                        <template if:true={sec.expanded}>
+                            <div class="acc-body">
+                                <template for:each={sec.rows} for:item="row">
+                                    <div key={row.key} class="acc-row">
+                                        <span class="acc-key">{row.label}</span>
+                                        <span class="acc-val">{row.value}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>
